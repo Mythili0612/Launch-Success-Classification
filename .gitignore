@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+database/predictions.db
+data/Launch_Success_Classification_Random_Forest*.csv
