@@ -37,8 +37,8 @@ def build_features(df: pd.DataFrame) -> pd.DataFrame:
         X[c] = df[c].astype(float)
     d = pd.to_datetime(df["launch_date"])
     X["launch_month"], X["launch_quarter"] = d.dt.month, d.dt.quarter
-    X["launch_dayofweek"] = d.dt.dayofweek
-    X["is_weekend"] = (d.dt.dayofweek >= 5).astype(int)
+    X["launch_dayofweek"] = d.dt.day_of_week
+    X["is_weekend"] = (d.dt.day_of_week >= 5).astype(int)
     X["customer_segment_enc"] = df["customer_segment"].map(SEG_MAP)
     for col in FEATURES:                                   # one-hot columns (Beauty and Central have none)
         if col.startswith("category_"):

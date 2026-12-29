@@ -4,7 +4,7 @@ from typing import List, Literal, Optional
 
 from pydantic import BaseModel, Field, field_validator
 
-
+from datetime import date, datetime
 class LaunchInput(BaseModel):
     """One product launch. FastAPI rejects the request if any value is wrong."""
     sku_id: Optional[str] = None
@@ -14,6 +14,20 @@ class LaunchInput(BaseModel):
     brand_strength_score: float = Field(..., ge=0, le=100)
     product_quality_score: float = Field(..., ge=0, le=100)
     launch_date: date
+     
+
+    @field_validator("launch_date", mode="before")
+    @classmethod
+    def parse_launch_date(cls, v):
+        if isinstance(v, str):
+            v = v.strip()
+            try:
+                return date.fromisoformat(v)
+            except ValueError:
+                return datetime.strptime(v, "%d-%m-%Y").date()
+        return v
+
+    customer_segment: Literal["Budget", "Mass", "Premium", "Luxury"]
     customer_segment: Literal["Budget", "Mass", "Premium", "Luxury"]
     category: Literal["Beauty", "Electronics", "Fashion", "Grocery", "Home", "Sports"]
     launch_region: Literal["Central", "East", "North", "South", "West"]
